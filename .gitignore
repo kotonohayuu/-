@@ -1,0 +1,6 @@
+# Obsidian vault — managed outside this repo (TWF web only)
+.cursor/
+.obsidian/
+
+# Game analysis notes — separate Git repo under ゲーム/
+ゲーム/
