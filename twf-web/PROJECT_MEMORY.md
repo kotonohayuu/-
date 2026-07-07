@@ -18,11 +18,12 @@
 
 | レイヤ | パス | 備考 |
 |--------|------|------|
-| Git ルート | Vault ルート（`かろーんの保管庫（ノート）/`） | リモート: `kotonohayuu/-` |
-| 公開対象 | `twf-web/` のみ | Vercel Root Directory も **`twf-web`** 必須 |
-| 除外 | `ゲーム/`、`.obsidian/`、`.cursor/` | ルート `.gitignore` で管理 |
+| 作業フォルダ | `C:\Users\PC_User\twf-web`（単体・.git無し） | 2026-07-07 に保管庫から独立 |
+| 公開用クローン | `%USERPROFILE%\.twf-publish-repo` | `push.ps1` が自動管理（初回cloneのみ） |
+| リモート | `kotonohayuu/-`（main が正本） | Vercel Root Directory は **`twf-web`** 必須 |
+| 元ノート | `C:\Users\PC_User\かろーんの保管庫\The Walten Files 考察ノート.md` | `sync-note.ps1` の同期元 |
 
-**重要:** Vault ルートを Vercel に公開しないこと。意図しないノートが外部公開される。
+**重要:** リモートリポジトリのルートには過去の構成の名残がある。公開対象は `twf-web/` のみで、Vercel の Root Directory 設定を変えないこと。保管庫本体（個人ノート・git履歴）はプッシュ経路に含まれない。
 
 **シルバー事件とは完全分離。** シルバー事件は `kotonohayuu/silver-jiken-analysis`（`ゲーム/シルバー事件/`）。2026-06-18 に誤って TWF リポジトリへ載った件は revert 済み。
 
@@ -32,15 +33,16 @@
 
 | ファイル | 役割 |
 |---------|------|
-| `The Walten Files 考察ノート.md`（Vault ルート） | **考察本文の編集正本** |
+| `The Walten Files 考察ノート.md`（`かろーんの保管庫\` 直下） | **考察本文の編集正本** |
 | `twf-web/note.md` | サイト配信用（`sync-note.ps1` で同期） |
 | `twf-web/index.html` | ページ骨格・ヒーロー・目次枠 |
 | `twf-web/app.js` | Markdown パース、目次生成、検索 |
 | `twf-web/styles.css` | スタイル |
 | `twf-web/bon.png` | ヒーロー画像 |
 | `twf-web/vercel.json` | `cleanUrls: true` |
-| `twf-web/sync-note.ps1` | 親フォルダの `The Walten Files*.md`（BunnyFarm 除く）→ `note.md` |
-| `twf-web/publish.ps1` | `sync-note.ps1` → `vercel --prod` |
+| `twf-web/sync-note.ps1` | 保管庫直下の `The Walten Files*.md`（BunnyFarm 除く）→ `note.md` |
+| `twf-web/push.ps1` | **標準の公開手段**。note.md同期 → 公開用クローンへミラー → commit/push |
+| `twf-web/publish.ps1` | `sync-note.ps1` → `vercel --prod`（CLI直接デプロイ・旧手段） |
 | `twf-web/DEPLOY.md` | デプロイ手順（人間向け） |
 | `twf-web/PROJECT_MEMORY.md` | **AI 作業メモ**（このファイル） |
 
@@ -50,10 +52,9 @@
 
 ## 更新フロー
 
-1. `The Walten Files 考察ノート.md` を編集
-2. `twf-web/sync-note.ps1` を実行（`note.md` 更新）
-3. `twf-web/` 配下を commit / push（**ユーザー明示指示時**）
-4. Vercel 自動再デプロイ、または `publish.ps1` で本番直接デプロイ
+1. `かろーんの保管庫\The Walten Files 考察ノート.md` を編集
+2. `push.ps1` を実行（同期→commit→push まで一括。**ユーザー明示指示時のみ**。同期不要なら `-NoSync`）
+3. Vercel 自動再デプロイを待つ（または `publish.ps1` でCLI直接デプロイ）
 
 **Framework:** 静的サイト（Build Command 空欄、Output Directory 空欄）
 
@@ -93,6 +94,7 @@
 
 - **2026-04-18:** Manus でサイト作り（画像追加等）。のち Manus 解約（コスパ）
 - **2026-06-18:** シルバー事件レポートが誤って TWF リポジトリに push → revert。ルート `.gitignore` で `ゲーム/` 除外を追加
+- **2026-07-07:** twf-web を保管庫から独立させ `C:\Users\PC_User\twf-web` へ。`push.ps1` 新設（公開用クローン方式）。sync-note.ps1 の同期元を保管庫直下の明示パスに変更
 
 ---
 
@@ -102,4 +104,4 @@
 
 ---
 
-*最終更新: 2026-06-18（プロジェクトフォルダ内へ移動）*
+*最終更新: 2026-07-07（単体フォルダ化・push.ps1 導入）*

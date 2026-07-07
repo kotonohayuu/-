@@ -14,12 +14,15 @@
 4. Build Command は空欄、Output Directory も空欄（静的配信）
 5. デプロイ
 
-## 更新フロー
+## 更新フロー（2026-07-07改訂：twf-web 単体フォルダ運用）
 
-1. 元ノート `The Walten Files 考察ノート.md` を更新
-2. `twf-web/sync-note.ps1` を実行（`note.md` を同期）
-3. `twf-web` 配下をコミット/Push
-4. Vercel自動再デプロイ完了を待つ
+このフォルダは `C:\Users\PC_User\twf-web` に単体で置かれている（保管庫の外・.git無し）。
+
+1. 元ノート `C:\Users\PC_User\かろーんの保管庫\The Walten Files 考察ノート.md` を更新
+2. `push.ps1` を実行（note.md同期 → コミット → GitHubへプッシュまで一括。note.mdを変えたくないときは `-NoSync`、メッセージ指定は `-Message "説明"`）
+3. Vercel自動再デプロイ完了を待つ
+
+※ `publish.ps1` はVercel CLIで直接デプロイする旧手段。GitHub mainが正本のため、通常は `push.ps1` を使う。
 
 ## 補足
 
